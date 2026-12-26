@@ -1,3 +1,5 @@
+![GlowGem](assets/preview.png)
+
 # GlowGem
 
 [![CI](https://github.com/Its2Pawan/glowgem-cli/actions/workflows/ci.yml/badge.svg)](https://github.com/Its2Pawan/glowgem-cli/actions/workflows/ci.yml)

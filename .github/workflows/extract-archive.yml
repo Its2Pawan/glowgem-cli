@@ -1,4 +1,4 @@
-name: Extract GlowGem archive
+name: Move GlowGem files to repository root
 
 on:
   workflow_dispatch:
@@ -7,25 +7,26 @@ permissions:
   contents: write
 
 jobs:
-  extract:
+  move:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Extract archive into repository
+      - name: Move subfolder contents to repository root
         run: |
-          mkdir -p /tmp/glowgem-extract
-          unzip -o glowgem-cli.zip -d /tmp/glowgem-extract
-          rm -rf /tmp/glowgem-extract/.git /tmp/glowgem-extract/__MACOSX
-          cp -a /tmp/glowgem-extract/. ./
+          test -d glowgem-cli
+          cp -a glowgem-cli/. ./
+          rm -rf glowgem-cli
+          rm -f .github/workflows/extract-archive.yml
+          test -f README.md
           find . -path ./.git -prune -o -type f -print | sort
-      - name: Commit extracted files
+      - name: Commit moved files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then
-            echo "No extracted file changes to commit."
+            echo "No file changes to commit."
           else
-            git commit -m "Add GlowGem project files from archive"
+            git commit -m "Move GlowGem project files to repository root"
             git push
           fi

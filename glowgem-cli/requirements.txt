@@ -1,0 +1,2 @@
+# GlowGem uses only the Python standard library — no runtime dependencies.
+# install.sh still installs this file so future deps land automatically.

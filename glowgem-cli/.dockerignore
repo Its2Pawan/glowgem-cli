@@ -1,0 +1,34 @@
+# GlowGem image me ye sab nahi jayega
+.git
+.gitignore
+.github
+.dockerignore
+Dockerfile
+docker-compose.yml
+pterodactyl
+
+# Secrets / local config — kabhi image me nahi
+.env
+.env.*
+!.env.example
+.config
+*.key
+*.pem
+
+# Python build junk
+__pycache__
+**/__pycache__
+*.py[cod]
+build
+dist
+*.egg-info
+.venv
+venv
+.pytest_cache
+
+# Local runtime data
+workspace
+sessions
+*.log
+.DS_Store
+node_modules

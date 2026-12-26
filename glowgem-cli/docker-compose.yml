@@ -1,0 +1,41 @@
+# GlowGem — docker compose
+# by Pawan Kumar (Its2Pawan) — Vibe Coder
+#
+# Use:
+#   GLOWGEM_API_KEY=... docker compose up -d --build
+#   ya .env file me GLOWGEM_API_KEY rakho (repo me commit mat karo).
+# Port badalna ho: SERVER_PORT=9000 docker compose up -d
+
+services:
+  glowgem:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: ghcr.io/its2pawan/glowgem:latest
+    container_name: glowgem
+    restart: unless-stopped
+    environment:
+      # Web server bind (entrypoint inhi ko padhta hai)
+      SERVER_IP: "0.0.0.0"
+      SERVER_PORT: "${SERVER_PORT:-8080}"
+      # Provider config — key sirf env se, kabhi hardcode nahi
+      GLOWGEM_API_KEY: "${GLOWGEM_API_KEY:-}"
+      GLOWGEM_PROVIDER: "${GLOWGEM_PROVIDER:-inferway}"
+      # Khaali = provider preset ka model/base URL lagega
+      GLOWGEM_MODEL: "${GLOWGEM_MODEL:-}"
+      GLOWGEM_BASE_URL: "${GLOWGEM_BASE_URL:-}"
+    ports:
+      - "${SERVER_PORT:-8080}:${SERVER_PORT:-8080}"
+    volumes:
+      # Config (~/.config/glowgem), workspace aur mounted web/ persist hoga.
+      # App code image ke /opt/glowgem me hai, volume use hide nahi karega.
+      - glowgem-data:/home/container
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp
+
+volumes:
+  glowgem-data:

@@ -1,0 +1,10 @@
+include README.md
+include LICENSE
+include pyproject.toml
+include MANIFEST.in
+include install.sh
+include requirements.txt
+include .env.example
+recursive-include tests *.py
+prune build
+prune dist

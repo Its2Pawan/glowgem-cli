@@ -1,0 +1,72 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "author": "support@rozhost.in",
+    "config": {
+        "files": "{}",
+        "logs": "{}",
+        "startup": "{\r\n    \"done\": \"GlowGem web server listening\"\r\n}",
+        "stop": "^C"
+    },
+    "description": "GlowGem — autonomous Python coding CLI + PHP web UI by Pawan Kumar (Its2Pawan) — Vibe Coder. Web server allocation ke SERVER_IP:SERVER_PORT par chalta hai. API key sirf environment variable se aati hai, config file me kabhi save nahi hoti. Provider khaali model/base URL par apna preset use karta hai (default: Inferway).",
+    "docker_images": {
+        "GlowGem (GHCR)": "ghcr.io/its2pawan/glowgem:latest"
+    },
+    "exported_at": "2026-12-26T22:14:38+05:30",
+    "features": null,
+    "file_denylist": [],
+    "meta": {
+        "update_url": null,
+        "version": "PTDL_v2"
+    },
+    "name": "GlowGem",
+    "scripts": {
+        "installation": {
+            "container": "ghcr.io/pterodactyl/installers:debian",
+            "entrypoint": "bash",
+            "script": "#!/bin/bash\r\n# GlowGem installation — app code Docker image me baked hai\r\n# (/opt/glowgem), isliye yahan sirf persistent folders bante hain.\r\n# Koi secret download/write nahi hota; API key panel variable se env me aati hai.\r\nset -e\r\nmkdir -p /mnt/server/.config/glowgem /mnt/server/workspace\r\necho \"GlowGem folders ready. Server start karo, web UI allocation port par milega.\"\r\n"
+        }
+    },
+    "startup": "bash /usr/local/bin/entrypoint.sh",
+    "variables": [
+        {
+            "default_value": "",
+            "description": "Provider ki API key. Sirf environment me rehti hai, config file me kabhi save nahi hoti. Ollama (local) ke liye koi bhi dummy value chalegi.",
+            "env_variable": "GLOWGEM_API_KEY",
+            "field_type": "text",
+            "name": "API Key",
+            "rules": "required|string|max:512",
+            "user_editable": true,
+            "user_viewable": true
+        },
+        {
+            "default_value": "inferway",
+            "description": "AI provider: inferway (default), gemini, groq, openrouter, openai, ollama ya custom.",
+            "env_variable": "GLOWGEM_PROVIDER",
+            "field_type": "text",
+            "name": "Provider",
+            "rules": "required|string|in:inferway,gemini,groq,openrouter,openai,ollama,custom",
+            "user_editable": true,
+            "user_viewable": true
+        },
+        {
+            "default_value": "",
+            "description": "Model name. Khaali chhodo to provider ka default model lagega (Inferway: qwen4-35b-a3b-uncensored).",
+            "env_variable": "GLOWGEM_MODEL",
+            "field_type": "text",
+            "name": "Model",
+            "rules": "nullable|string|max:128",
+            "user_editable": true,
+            "user_viewable": true
+        },
+        {
+            "default_value": "",
+            "description": "API base URL. Khaali chhodo to provider ka default base URL lagega (Inferway: https://api.inferway.ai/v1). Custom provider ke liye apna URL do.",
+            "env_variable": "GLOWGEM_BASE_URL",
+            "field_type": "text",
+            "name": "Base URL",
+            "rules": "nullable|url|max:255",
+            "user_editable": true,
+            "user_viewable": true
+        }
+    ]
+}

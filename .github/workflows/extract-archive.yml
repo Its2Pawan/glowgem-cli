@@ -14,10 +14,15 @@ jobs:
       - name: Move subfolder contents to repository root
         run: |
           test -d glowgem-cli
+          mkdir -p .github/workflow-files
+          cp -a glowgem-cli/.github/workflows/. .github/workflow-files/
           cp -a glowgem-cli/. ./
+          find .github/workflows -maxdepth 1 -type f ! -name 'extract-archive.yml' -delete
           rm -rf glowgem-cli
-          rm -f .github/workflows/extract-archive.yml
+          rm -f glowgem-cli.zip
           test -f README.md
+          test ! -e glowgem-cli
+          test ! -e glowgem-cli.zip
           find . -path ./.git -prune -o -type f -print | sort
       - name: Commit moved files
         run: |
